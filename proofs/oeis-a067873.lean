@@ -41,38 +41,6 @@ private theorem square_obstruction {E t : ℕ} (hE : 0 < E) (ht : 1 < t)
   have h₃ := distinct_le k
   omega
 
-/-- The sharp lower bound holds for either parity of the Pell solution. -/
-theorem sharp_lower (x : ℕ) (h : InA067873 x) :
-    2 ≤ bigOmega (x^2-1) - littleOmega (x^2-1) := by
-  obtain ⟨hx, D₁, D₂, y₁, y₂, _, _, hy₁, hy₂, hD, hD₁, hD₂, eq₁, eq₂⟩ := h
-  let E := x^2-1
-  have hE : 0 < E := by
-    have h : 1 < x^2 := by nlinarith
-    exact Nat.sub_pos_of_lt h
-  have e₁ : E = D₁*y₁^2 := by dsimp [E]; omega
-  have e₂ : E = D₂*y₂^2 := by dsimp [E]; omega
-  have lt₁ : 1 < y₁ := by
-    by_contra! hle
-    have : y₁ = 1 := by omega
-    simp_all
-  have lt₂ : 1 < y₂ := by
-    by_contra! hle
-    have : y₂ = 1 := by omega
-    simp_all
-  have d₁ : y₁^2 ∣ E := e₁ ▸ dvd_mul_left _ _
-  have d₂ : y₂^2 ∣ E := e₂ ▸ dvd_mul_left _ _
-  by_cases p₁ : y₁.Prime
-  · by_cases p₂ : y₂.Prime
-    · have ne : y₁ ≠ y₂ := by
-        rintro rfl
-        exact hD (Nat.eq_of_mul_eq_mul_right (by positivity : 0 < y₁^2) (e₁.symm.trans e₂))
-      have cop := (Nat.coprime_primes p₁ p₂).mpr ne
-      apply square_obstruction (t := y₁*y₂) hE (by nlinarith) (Nat.not_prime_mul (by omega) (by omega))
-      rw [mul_pow]
-      exact ((cop.pow_left 2).pow_right 2).mul_dvd_of_dvd_of_dvd d₁ d₂
-    · exact square_obstruction hE lt₂ p₂ d₂
-  · exact square_obstruction hE lt₁ p₁ d₁
-
 theorem witness : InA067873 170 := by
   exact ⟨by decide, 3211, 171, 3, 13, by decide⟩
 
