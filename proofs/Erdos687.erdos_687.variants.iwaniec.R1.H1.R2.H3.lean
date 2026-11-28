@@ -4,7 +4,7 @@ import Mathlib
 /-! Chebyshev lower bound from `Chebyshev.pi_ge`, using `log (x + 1) ≤ 2 (√(x + 1) - 1)` and
 `log 2 > 0.6931`. -/
 
-namespace OMA.Step_Erdos687_erdos_687_variants_iwaniec_R1_H1_R2_H3
+namespace Zz687
 
 theorem pi_lower (x : ℕ) (hx : 64 ≤ x) :
     (x : ℝ) / Real.log x ≤ 4 * (Nat.primeCounting x : ℝ) := by
@@ -30,7 +30,7 @@ theorem pi_lower (x : ℕ) (hx : 64 ≤ x) :
     nlinarith [mul_nonneg (sub_nonneg.mpr hs8) (by linarith : (0 : ℝ) ≤ s)]
   nlinarith
 
-end OMA.Step_Erdos687_erdos_687_variants_iwaniec_R1_H1_R2_H3
+end Zz687
 
 theorem OMA.solution : OMA.R_Erdos687_erdos_687_variants_iwaniec_R1_H1_R2.H3 :=
-  OMA.Step_Erdos687_erdos_687_variants_iwaniec_R1_H1_R2_H3.pi_lower
+  Zz687.pi_lower
