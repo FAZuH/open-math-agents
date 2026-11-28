@@ -15,10 +15,6 @@ lemma mo252065_eq {A B₁ B₂ : Submodule ℝ (EuclideanSpace ℝ (Fin 3))} (hA
     (Submodule.isOrtho_iff_le.1 o2.symm) (by omega)
   rw [e1, e2]
 
-lemma mo252065_le (A : Submodule ℝ (EuclideanSpace ℝ (Fin 3))) : Module.finrank ℝ A ≤ 3 := by
-  have := Submodule.finrank_le A
-  rwa [finrank_euclideanSpace_fin] at this
-
 lemma mo252065_rows : ∀ i : Fin 4, ∃ a b : Fin 4, M i a = 0 ∧ M i b = 0 ∧
     ∃ i' : Fin 4, M i' a = 0 ∧ M i' b ≠ 0 := by
   intro i; fin_cases i
