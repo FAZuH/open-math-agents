@@ -32,17 +32,14 @@ theorem bound4 (a : ℕ) (ha : 2 ≤ a) : 1 + 2 ^ a + 3 ^ a < 4 ^ a := by
   | base => norm_num
   | succ a _ ih => rw [pow_succ, pow_succ, pow_succ]; omega
 
-theorem bound3 (a : ℕ) (ha : 2 ≤ a) : 9 * (1 + 2 ^ a) ≤ 5 * 3 ^ a := by
-  induction a, ha using Nat.le_induction with
-  | base => norm_num
-  | succ a _ ih => rw [pow_succ, pow_succ]; omega
 
 end MoHelp
 
 open MoHelp in
 theorem OMA.solution : OMA.R_mo_144208_R1.H3 := by
   intro a b c ha hb hc h
-  have hc3 : 3 ≤ c := by nlinarith
+  have hc3 : 3 ≤ c := by
+    nlinarith
   have hS : 2 ∣ 1 + 2 ^ a + 3 ^ a + 4 ^ a := by
     have := two_pow_mod2 a ha
     have := three_pow_mod2 a
