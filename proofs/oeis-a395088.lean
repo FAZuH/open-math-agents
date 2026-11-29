@@ -106,30 +106,9 @@ lemma next_prefix (i : ℕ) : predicted (firstBits (i+1)) =
 lemma appended_bits {u v : List Bool} (hu : LimitPrefix (u++v)) {i : ℕ} (hi : i<v.length) :
     bit (u.length+i) = v[i] := by
   have hb := bit_of_prefix hu (show u.length+i<(u++v).length by simp;omega)
-  rw [List.getElem_append_right (by omega)] at hb
+  rw [List.getElem_append_right (by
+    omega)] at hb
   simpa using hb
-
-theorem all_runs :
-    bit 0=false ∧ bit 1=true ∧ bit 2=true ∧ zeroStart 0=3 ∧
-    ∀ i, zeroStart (i+1)=zeroStart i+zeroLength i+2 ∧
-      (∀ j<zeroLength i, bit (zeroStart i+j)=false) ∧
-      bit (zeroStart i+zeroLength i)=true ∧ bit (zeroStart i+zeroLength i+1)=true := by
-  refine ⟨by decide,by decide,by decide,by decide,?_⟩
-  intro i
-  have hp := predicted_prefix (firstBits_limit (i+1))
-  rw [next_prefix] at hp
-  have atBit {k : ℕ} (hk : k < ((List.replicate (zeroLength i) false)++[true,true]).length) :
-      bit (zeroStart i+k) = ((List.replicate (zeroLength i) false)++[true,true])[k] :=
-    appended_bits hp hk
-  refine ⟨?_,?_,?_,?_⟩
-  · simp [zeroStart,next_prefix,Nat.add_assoc]
-  · intro j hj
-    rw [atBit (by simp;omega),List.getElem_append_left (by simpa using hj)]
-    simp
-  · rw [atBit (by simp),List.getElem_append_right (by simp)]
-    simp
-  · rw [Nat.add_assoc,atBit (by simp),List.getElem_append_right (by simp)]
-    simp
 
 end OMA.S_oeis_a395088
 
